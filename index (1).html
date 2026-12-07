@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8ef">
+<title>우리의 약속 | 조금 더 다정한 학교</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Manrope:wght@400;600;700&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;700&display=swap');
+:root{--ink:#304438;--green:#66866c;--deep:#45654d;--cream:#fafaf3;--sage:#e9f0e4;--pink:#f4e6df;--gold:#f3edda;--muted:#77867b;--line:#dfe7dc;--serif:'Gowun Batang','Noto Serif SC','Songti SC','SimSun',serif;--sans:'Gowun Dodum','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans)}button,a{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--green);width:0;z-index:100;transition:width .1s}
+nav{position:fixed;top:0;width:100%;z-index:30;padding:18px 6vw;display:flex;justify-content:space-between;align-items:center;transition:.3s}
+nav.scrolled{background:#fafaf3eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 6vw}
+.brand{font:700 17px var(--serif)}.brand b{color:var(--green);font-weight:400}.navlinks{display:flex;gap:27px;font-size:11px;color:#738176}.navlinks a:hover{color:var(--deep)}
+.sound{border:1px solid #d8e2d5;background:#ffffff9c;border-radius:99px;padding:9px 14px;color:var(--deep);font-size:11px;display:flex;gap:8px;align-items:center}
+.sound .dot{width:6px;height:6px;border-radius:50%;background:#a6b5a3}.sound.on .dot{background:#6d9b72;box-shadow:0 0 0 4px #6d9b7222}
+.tools{display:flex;gap:8px;align-items:center}
+.lang{border:1px solid #d8e2d5;background:#ffffff9c;border-radius:99px;padding:9px 14px;color:var(--deep);font-size:11px;letter-spacing:.04em}
+.lang:hover{background:#fff}
+i[data-zh]{font-style:normal}
+.splash-lang{position:absolute;top:22px;right:6vw}
+html[lang^=zh] *{word-break:normal!important}
+html[lang^=zh] h1,html[lang^=zh] h2,html[lang^=zh] h3{letter-spacing:.02em!important}
+html[lang^=zh] .hero h2{line-height:1.4;font-size:clamp(38px,6vw,76px)}
+html[lang^=zh] .splash h1{font-size:clamp(36px,5.6vw,66px)}
+html[lang^=zh] .hero-copy,html[lang^=zh] .p-card .desc,html[lang^=zh] .detail p,html[lang^=zh] .value p,html[lang^=zh] .last p{line-height:2.05}
+#menu{display:none}
+.splash{position:fixed;inset:0;z-index:80;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(circle at 75% 25%,#f4ead5 0,transparent 29%),linear-gradient(140deg,#f8f9f0,#edf3e8 65%,#f8eee8);transition:opacity .9s,visibility .9s}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{max-width:760px;position:relative}
+.splash-kicker{font:10px Manrope;letter-spacing:.28em;color:#849b82;margin-bottom:28px}
+.splash h1{font:400 clamp(43px,7vw,82px)/1.45 var(--serif);letter-spacing:-.07em;margin:0}
+.splash h1 em{font-style:normal;color:var(--green)}
+.splash p{color:#819084;font-size:14px;line-height:2;margin:22px 0 34px}
+.enter{border:0;background:var(--deep);color:white;border-radius:99px;padding:17px 27px;box-shadow:0 12px 28px #45654d25;transition:.3s}
+.enter:hover{transform:translateY(-4px);box-shadow:0 18px 35px #45654d35}
+.enter span{padding-left:20px}
+.splash-flower{font-size:42px;color:#b6c9a9;margin-bottom:20px;animation:bob 5s ease-in-out infinite}
+.splash-foot{margin-top:34px;font:9px Manrope;letter-spacing:.22em;color:#a1ad9f}
+main{opacity:0;transition:opacity 1s}main.ready{opacity:1}
+.hero{min-height:94vh;padding:150px 9vw 100px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 45%,#f2ead7 0,transparent 30%),linear-gradient(135deg,#fafaf3,#f0f5eb 70%,#f7eee8)}
+.hero-wrap{max-width:1120px;width:100%;margin:auto;position:relative;z-index:2}
+.eyebrow,.kicker{font:10px Manrope;letter-spacing:.22em;color:var(--green);margin-bottom:22px}
+.hero h2{font:400 clamp(47px,7.5vw,94px)/1.27 var(--serif);letter-spacing:-.075em;margin:0}
+.hero h2 span{color:var(--green);position:relative}
+.hero h2 span:after{content:"";position:absolute;left:2%;bottom:5px;width:96%;height:10px;border-radius:50%;background:#dce8d5;z-index:-1}
+.hero-copy{font-size:14px;color:#7c8a7e;line-height:2;margin:25px 0 30px;max-width:460px;word-break:keep-all}
+.hero-cta{display:inline-flex;align-items:center;gap:24px;background:var(--deep);color:white;padding:15px 22px;border-radius:99px;font-size:12px;transition:.3s}
+.hero-cta:hover{transform:translateY(-4px)}
+.hero-art{position:absolute;width:min(37vw,440px);aspect-ratio:1;right:8%;top:18%;border:1px solid #cbd9c7;border-radius:50%;transform:rotate(-15deg)}
+.sun{position:absolute;width:65%;height:65%;border-radius:50%;background:linear-gradient(140deg,#f5e6bd,#f1d9c4);top:8%;right:7%;animation:bob 7s ease-in-out infinite}
+.stem{position:absolute;width:3px;height:54%;background:#799a79;bottom:10%;left:49%;transform:rotate(10deg);border-radius:4px}
+.leaf{position:absolute;width:24%;height:33%;background:linear-gradient(145deg,#c5d6b5,#759a78);border-radius:100% 0 100% 0;transform-origin:bottom right}
+.leaf.one{bottom:34%;left:26%;transform:rotate(-35deg)}.leaf.two{bottom:47%;left:50%;transform:rotate(48deg) scale(.8);background:linear-gradient(145deg,#d8e2c4,#91ae87)}
+.flower{position:absolute;left:40%;top:19%;font-size:80px;color:#fffaf0;text-shadow:0 5px 20px #b8a77a44;animation:spin 35s linear infinite}
+.art-note{position:absolute;right:-3%;bottom:13%;background:#ffffffd9;padding:14px 18px;border-radius:12px;font:13px var(--serif);line-height:1.7;color:#718a72;box-shadow:0 10px 30px #405d3c12}
+.scroll{position:absolute;bottom:27px;left:50%;font:9px Manrope;letter-spacing:.2em;color:#9ca99c;transform:translateX(-50%)}
+section{padding:105px 8vw}.wrap{max-width:1080px;margin:auto}
+.intro{text-align:center;background:#fffefa;padding:115px 8vw}
+.quote{font:60px var(--serif);color:#c5d5bd;line-height:.6}
+.intro h2{font:400 clamp(25px,4vw,42px)/1.8 var(--serif);letter-spacing:-.055em;margin:22px auto;max-width:850px}
+.intro h2 span{color:var(--green)}.intro p{font-size:11px;color:#9aa69a;letter-spacing:.08em}
+.pledges{background:#f2f5ed}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:43px}
+.section-head h2{font:400 clamp(34px,4.5vw,54px)/1.4 var(--serif);letter-spacing:-.06em;margin:0}
+.section-head h2 span{color:var(--green)}
+.section-head>p{max-width:280px;color:#859187;font-size:12px;line-height:1.9;margin:0;word-break:keep-all}
+.pledge-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
+.p-card{grid-column:span 2;position:relative;min-height:310px;padding:27px 26px 25px;background:#fffefa;border-radius:8px;border:1px solid #e8eee4;overflow:hidden;transition:.45s;cursor:pointer}
+.p-card:nth-child(4),.p-card:nth-child(5){grid-column:span 3;min-height:280px}
+.p-card:hover,.p-card.active{transform:translateY(-6px);box-shadow:0 20px 45px #3e604512}
+.p-card .num{font:10px Manrope;letter-spacing:.15em;color:#9aab98}
+.p-card .icon{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:28px;margin:23px 0 18px;background:var(--sage)}
+.p-card:nth-child(2) .icon{background:var(--pink)}.p-card:nth-child(3) .icon{background:var(--gold)}.p-card:nth-child(4) .icon{background:#e7eff0}.p-card:nth-child(5) .icon{background:#eeeaf3}
+.p-card h3{font:400 22px var(--serif);letter-spacing:-.05em;margin:0 0 11px}
+.p-card .desc{font-size:13px;line-height:1.85;color:#66776b;word-break:keep-all;margin:0;max-width:360px}
+.p-card .more{font-size:10px;color:#8ba18a;margin-top:16px;display:inline-flex;gap:8px;align-items:center}
+.p-card .more b{font-size:15px;font-weight:400;transition:.3s}
+.p-card:hover .more b,.p-card.active .more b{transform:translateX(5px)}
+.p-card .expanded{max-height:0;overflow:hidden;transition:max-height .5s ease,margin .4s;font-size:12px;line-height:1.9;color:#819084;word-break:keep-all}
+.p-card.active .expanded{max-height:130px;margin-top:13px}
+.p-card .deco{position:absolute;width:110px;height:110px;border-radius:50%;background:#f4f6ed;right:-42px;bottom:-55px;z-index:0}
+.p-card>*:not(.deco){position:relative;z-index:1}
+.pledge-hint{text-align:right;color:#9aa69b;font-size:10px;margin:17px 2px 0}
+.visual-break{background:#fffefa;padding:80px 8vw}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:center}
+.step{text-align:center;position:relative}
+.step:not(:last-child):after{content:"";position:absolute;left:calc(50% + 34px);top:30px;width:calc(100% - 68px);height:1px;background:#dce6d8}
+.step-icon{width:62px;height:62px;border-radius:50%;background:#edf3e9;display:grid;place-items:center;margin:0 auto 15px;font-size:23px;position:relative;z-index:1}
+.step:nth-child(2) .step-icon{background:#f8eee7}.step:nth-child(3) .step-icon{background:#f6f0dc}.step:nth-child(4) .step-icon{background:#eaf0f0}.step:nth-child(5) .step-icon{background:#efebf3}
+.step b{font:13px var(--serif);font-weight:400}.step small{display:block;color:#9aa69b;font:9px Manrope;letter-spacing:.1em;margin-top:7px}
+.details{background:#fffefa}
+.detail-list{border-top:1px solid var(--line)}
+.detail{display:grid;grid-template-columns:190px 1fr;gap:35px;padding:27px 0;border-bottom:1px solid var(--line);align-items:center}
+.detail .d-num{font:10px Manrope;letter-spacing:.12em;color:#9cad98}
+.detail h3{font:400 19px var(--serif);margin:0 0 7px}
+.detail p{font-size:12px;line-height:1.9;color:#7e8b80;margin:0;word-break:keep-all}
+.detail p strong{font-weight:400;color:#4f7057}
+.attitude{background:#eaf1e6}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.value{padding:30px;background:#ffffffb8;border:1px solid #ffffff;border-radius:7px;min-height:240px;transition:.35s}
+.value:hover{transform:translateY(-6px);background:white}
+.value .han{font:64px var(--serif);color:#799579;line-height:1}
+.value h3{font-size:15px;font-weight:400;margin:18px 0 9px}
+.value p{font-size:12px;color:#819084;line-height:1.9;margin:0;word-break:keep-all}
+.last{background:#f8f1e8;text-align:center;padding:125px 8vw}
+.last h2{font:400 clamp(34px,5vw,58px)/1.55 var(--serif);letter-spacing:-.06em;margin:0}
+.last h2 span{color:#b17f70}
+.last p{font-size:13px;line-height:2;color:#879087;max-width:550px;margin:25px auto 32px;word-break:keep-all}
+.last .sign{font:14px var(--serif);color:#718a72;margin-top:35px}
+footer{background:#344e3b;color:#dfe9dc;padding:27px 8vw;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.1em}
+footer span:last-child{color:#afc0ad}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.show{opacity:1;transform:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.navlinks{gap:12px}.hero{min-height:850px;padding:130px 7vw 90px;align-items:flex-start}.hero-art{width:55vw;right:5%;top:auto;bottom:8%;opacity:.85}.section-head{display:block}.section-head>p{margin-top:16px}.p-card{grid-column:span 3}.p-card:nth-child(4),.p-card:nth-child(5){grid-column:span 3}.detail{grid-template-columns:130px 1fr;gap:20px}.steps{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:520px){nav{padding:14px 5vw}.lang{padding:8px 10px;font-size:10px}.tools{gap:6px}.brand{white-space:nowrap;font-size:15px}.lang,.sound{white-space:nowrap}#soundText{display:none}.sound::after{content:'♪';font-size:13px;line-height:1}.art-note{right:6%}.navlinks{display:none}#menu{display:block;border:0;background:transparent;color:var(--ink);font-size:19px}.sound{padding:8px 10px;font-size:10px}.hero{min-height:800px}.hero h2{font-size:clamp(43px,12vw,61px)}.hero-art{width:67vw;right:0;bottom:7%}.hero-copy{font-size:13px;max-width:330px}section{padding:82px 6vw}.intro{padding:90px 6vw}.pledge-grid{display:block}.p-card,.p-card:nth-child(4),.p-card:nth-child(5){min-height:0;margin-bottom:12px;padding:24px}.p-card .icon{margin:17px 0 14px}.p-card .desc{font-size:13px}.steps{grid-template-columns:1fr;gap:13px}.step{display:flex;align-items:center;text-align:left;gap:15px}.step:not(:last-child):after{left:30px;top:55px;width:1px;height:24px}.step-icon{margin:0;width:48px;height:48px;flex:none}.step small{display:inline;margin-left:8px}.detail{grid-template-columns:1fr;gap:8px}.values{grid-template-columns:1fr}.value{min-height:0}.last{padding:95px 6vw}footer{display:block;line-height:2.2}footer span:last-child{display:block}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="splash" id="splash">
+ <button class="lang splash-lang" type="button" aria-label="언어 변경 / 切换语言">中文</button>
+ <div class="splash-inner">
+  <div class="splash-flower">✿</div><div class="splash-kicker">A LITTLE MORE KINDNESS, EVERY DAY</div>
+  <h1 data-zh="愿我们的每一天<br><em>多一点温柔。</em>">우리의 하루가<br><em>조금 더 다정해지도록.</em></h1>
+  <p data-zh="从微小的声音开始的五个承诺。<br>愿意和我们一起慢慢了解吗？">작은 목소리에서 시작된 다섯 가지 약속.<br>우리와 함께 천천히 만나볼까요?</p>
+  <button class="enter" id="enter"><i data-zh="了解我们的承诺">우리의 약속 만나보기</i> <span>↗</span></button>
+  <div class="splash-foot">LISTEN · SPEAK · CARE</div>
+ </div>
+</div>
+<nav id="nav">
+ <a class="brand" href="#home" data-zh="我们的<b>温柔</b>承诺">우리의 <b>다정한</b> 약속</a>
+ <div class="navlinks"><a href="#about" data-zh="我们的心意">우리의 마음</a><a href="#pledges" data-zh="五个承诺">다섯 가지 약속</a><a href="#attitude" data-zh="我们的态度">우리의 태도</a><a href="#last" data-zh="最后的话">마지막 이야기</a></div>
+ <div class="tools"><button class="lang" id="lang" type="button" aria-label="언어 변경 / 切换语言">中文</button><button class="sound" id="sound" aria-label="배경음악 켜기"><i class="dot"></i><span id="soundText">잔잔한 음악 켜기</span></button></div>
+ <button id="menu" aria-label="메뉴">☰</button>
+</nav>
+<main id="main">
+<header class="hero" id="home">
+ <div class="hero-wrap"><div class="eyebrow">OUR PROMISES · 2026</div>
+  <h2 data-zh="愿我们的每一天<br><span>多一点温柔。</span>">우리의 하루가<br><span>조금 더 다정해지도록.</span></h2>
+  <p class="hero-copy" data-zh="愿在学校度过的每一天，都更舒适、更快乐、更像自己。<br>再小的声音也不会错过，我们会用行动来回应。">학교에서 보내는 매일이 조금 더 편안하고, 즐겁고, 나다운 시간이 될 수 있도록.<br>작은 목소리도 놓치지 않고 행동으로 답하겠습니다.</p>
+  <a class="hero-cta" href="#pledges"><i data-zh="了解五个承诺">다섯 가지 약속 살펴보기</i> <span>↘</span></a>
+ </div>
+ <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="stem"></div><div class="leaf one"></div><div class="leaf two"></div><div class="flower">✿</div><div class="art-note" data-zh="点滴改变汇聚起来，<br>就是我们的春天。">작은 변화가 모여<br>우리의 봄이 됩니다.</div></div>
+ <div class="scroll">SCROLL TO GROW</div>
+</header>
+<section class="intro" id="about"><div class="wrap reveal"><div class="quote">“</div><h2 data-zh="我们的时间，对每个人都很珍贵。<br>不是勉强熬过的一天，<br><span>而是能享受真正想要的时刻的学校。</span>">우리의 시간은 누구에게나 소중합니다.<br>억지로 버티는 하루가 아니라,<br><span>진짜 원하는 순간을 누릴 수 있는 학교.</span></h2><p data-zh="我们期待的改变不是响亮的口号，而是从每天的小小关怀开始。">우리가 바라는 변화는 거창한 구호가 아닌, 매일의 작은 배려에서 시작됩니다.</p></div></section>
+<section class="pledges" id="pledges"><div class="wrap">
+ <div class="section-head reveal"><div><div class="kicker">FIVE PROMISES</div><h2 data-zh="向你介绍<br><span>我们的五个承诺。</span>">우리의 다섯 가지<br><span>약속을 소개합니다.</span></h2></div><p data-zh="点击卡片，进一步了解每个承诺的内容。">카드를 눌러 각 약속의 내용을 더 자세히 살펴보세요.</p></div>
+ <div class="pledge-grid">
+  <article class="p-card reveal" tabindex="0"><span class="num">01 / TOGETHER</span><div class="icon">☀</div><h3 data-zh="学校郊游日">학교 소풍의 날</h3><p class="desc" data-zh="走出教室，和朋友们一起度过特别的一天。">교실을 벗어나, 친구들과 함께 보내는 특별한 하루.</p><span class="more"><i data-zh="查看详情">자세히 보기</i> <b>＋</b></span><div class="expanded" data-zh="在天气晴好的季节前往汉江或公园，一起享用美食、骑自行车、拍照，尽情放松。">날씨 좋은 계절에 한강이나 공원으로 떠나 맛있는 음식도 먹고, 자전거도 타고, 사진도 찍으며 마음껏 쉬어가겠습니다.</div><div class="deco"></div></article>
+  <article class="p-card reveal" tabindex="0"><span class="num">02 / LISTEN</span><div class="icon">♡</div><h3 data-zh="改进活动安排">캠페인 개선하기</h3><p class="desc" data-zh="用大家的意见，办出适合每个人的活动。">여러분의 의견으로, 모두에게 알맞은 활동을.</p><span class="more"><i data-zh="查看详情">자세히 보기</i> <b>＋</b></span><div class="expanded" data-zh="我们会调整活动日程，避免集中在同一时期，并把通过问卷收集到的意见转达给学校，让它们变成真正的改变。">캠페인 일정이 한 번에 몰리지 않도록 조정하고, 설문으로 모은 의견을 학교에 전달해 실제 변화로 이어가겠습니다.</div><div class="deco"></div></article>
+  <article class="p-card reveal" tabindex="0"><span class="num">03 / COMFORT</span><div class="icon">☁</div><h3 data-zh="改善周末宿舍卫生">주말 기숙사 위생 개선</h3><p class="desc" data-zh="周末也像自己的床一样舒适、干净。">주말에도 내 침대처럼 편안하고 깨끗하게.</p><span class="more"><i data-zh="查看详情">자세히 보기</i> <b>＋</b></span><div class="expanded" data-zh="为减少周末在宿舍使用他人床铺时的不适，我们将提供被套，必要时还会提供洗涤服务。">주말 기숙사에서 다른 사람의 침대를 사용할 때의 불편함을 줄이도록 이불 커버를 제공하고, 필요하면 세탁 서비스도 마련하겠습니다.</div><div class="deco"></div></article>
+  <article class="p-card reveal" tabindex="0"><span class="num">04 / WE CAN DO IT</span><div class="icon">✿</div><h3 data-zh="黎明福利义卖会">여명 복지 바자회</h3><p class="desc" data-zh="一起筹备、一起完成，确认我们的可能性。">함께 준비하고 함께 해내며, 우리의 가능성을 확인하는 시간.</p><span class="more"><i data-zh="查看详情">자세히 보기</i> <b>＋</b></span><div class="expanded" data-zh="大家各自拿出物品，由我们亲自策划并运营义卖会。让大家体验到：只要齐心协力，我们也能做成有意义的事。所得收益将用于购买大家想要的物品，或用于国内外捐赠。">각자의 물건을 모아 바자회를 직접 기획하고 운영하겠습니다. 함께 힘을 모으면 우리도 의미 있는 일을 해낼 수 있다는 경험을 만들고, 수익은 원하는 물품이나 국내외 기부에 활용하겠습니다.</div><div class="deco"></div></article>
+  <article class="p-card reveal" tabindex="0"><span class="num">05 / YOUR CHOICE</span><div class="icon">⌁</div><h3 data-zh="课后课程体验">방과 후 수업 체험</h3><p class="desc" data-zh="不要只看名字就选，先体验再选择。">이름만 보고 고르지 않도록, 먼저 경험하고 선택하기.</p><span class="more"><i data-zh="查看详情">자세히 보기</i> <b>＋</b></span><div class="expanded" data-zh="我们会更详细地介绍课程内容，并安排体验课，让大家先亲身感受课程是否适合自己，再做选择。">수업 소개를 더 자세히 안내하고 체험 수업을 마련해, 자신에게 맞는 수업인지 미리 경험한 뒤 선택할 수 있도록 하겠습니다.</div><div class="deco"></div></article>
+ </div><div class="pledge-hint" data-zh="＋ 点击卡片，可以查看承诺的详细内容。">＋ 카드를 누르면 약속의 자세한 내용을 볼 수 있어요.</div>
+</div></section>
+<section class="visual-break"><div class="wrap reveal"><div class="section-head"><div><div class="kicker">HOW WE MAKE IT HAPPEN</div><h2 data-zh="一起倾听，一起表达，<br><span>一起把事情做成。</span>">함께 듣고, 함께 말하고,<br><span>함께 해내겠습니다.</span></h2></div></div>
+ <div class="steps"><div class="step"><div class="step-icon">耳</div><div><b data-zh="用心倾听">귀 기울이기</b><small>LISTEN</small></div></div><div class="step"><div class="step-icon">✎</div><div><b data-zh="收集意见">의견 모으기</b><small>COLLECT</small></div></div><div class="step"><div class="step-icon">口</div><div><b data-zh="转达给学校">학교에 전달하기</b><small>SPEAK</small></div></div><div class="step"><div class="step-icon">♡</div><div><b data-zh="一起解决">함께 해결하기</b><small>ACT</small></div></div><div class="step"><div class="step-icon">✿</div><div><b data-zh="创造改变">변화 만들기</b><small>GROW</small></div></div></div>
+</div></section>
+<section class="details"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">THE DETAILS THAT MATTER</div><h2 data-zh="连细小的不便，<br><span>我们也会用心倾听。</span>">사소한 불편까지<br><span>귀 기울이겠습니다.</span></h2></div><p data-zh="看似很小的问题，对某些人来说可能是每天的不便。">작아 보이는 문제도 누군가에게는 매일의 불편일 수 있으니까요.</p></div>
+ <div class="detail-list">
+  <div class="detail reveal"><div class="d-num">01 — LISTEN</div><div><h3 data-zh="不放过任何小小的不便">작은 불편도 지나치지 않기</h3><p data-zh="女厕所的门损坏、公用卫生巾的尺寸、拖把不够用……这些<strong>生活中反复出现的问题</strong>，我们也会认真倾听。">여자 화장실 문 고장, 공용 생리대의 사이즈, 부족한 대걸레처럼 <strong>생활 속에서 반복되는 문제</strong>도 자세히 듣겠습니다.</p></div></div>
+  <div class="detail reveal"><div class="d-num">02 — SPEAK</div><div><h3 data-zh="把听到的话转达给学校">들은 이야기를 학교에 전달하기</h3><p data-zh="我们不会只停留在收集大家的意见，而是会积极转达给老师和学校。">여러분의 의견을 모으는 데서 끝내지 않고, 선생님과 학교에 적극적으로 전달하겠습니다.</p></div></div>
+  <div class="detail reveal"><div class="d-num">03 — HEART</div><div><h3 data-zh="真心实意，坚持到底">진심으로 끝까지 실천하기</h3><p data-zh="我们不会把整个过程当作走形式，而是怀着珍惜大家的心去行动。">모든 과정을 형식적으로 대하지 않고, 여러분을 아끼는 마음으로 행동하겠습니다.</p></div></div>
+ </div></div></section>
+<section class="attitude" id="attitude"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">OUR ATTITUDE</div><h2 data-zh="我们最看重的，<br>是<span>态度</span>。">우리가 가장 중요하게<br>생각하는 것은 <span>태도</span>입니다.</h2></div><p data-zh="耳、口、心。我们不会忘记这三个承诺。">귀·입·마음. 세 가지 약속을 잊지 않겠습니다.</p></div>
+ <div class="values"><article class="value reveal"><div class="han" data-zh="耳">귀</div><h3 data-zh="不放过微小的声音">작은 목소리도 놓치지 않기</h3><p data-zh="我们会认真聆听大家的小小不满和想法。">여러분의 작은 불만과 아이디어까지 주의 깊게 듣겠습니다.</p></article><article class="value reveal"><div class="han" data-zh="口">입</div><h3 data-zh="把听到的话付诸行动">들은 이야기를 행동으로 옮기기</h3><p data-zh="我们会积极把听到的话转达给学校，并寻找解决办法。">들은 이야기를 학교에 적극적으로 전달하고 해결 방법을 찾겠습니다.</p></article><article class="value reveal"><div class="han" data-zh="心">마음</div><h3 data-zh="怀着珍惜大家的真心">여러분을 아끼는 진심으로</h3><p data-zh="这不是形式上的承诺，我们会倾注真心，坚持落实到底。">형식적인 약속이 아니라 진심을 담아 끝까지 실천하겠습니다.</p></article></div>
+ </div></section>
+<section class="last" id="last"><div class="wrap reveal"><div class="kicker">ONE LAST THING</div><h2 data-zh="不是传言中的样子，<br>请见证<br><span>我们将用行动展现的真心。</span>">소문 속의 모습이 아니라,<br><span>행동으로 보여드릴 진심</span>을<br>지켜봐 주세요.</h2><p data-zh="在这所学校度过的五年，以及为大家服务的最后一次机会。<br>我们会第一个倾听大家的声音，并认真兑现承诺。<br>大家宝贵的一票，可以改变我们的学校。">이 학교에서 보낸 5년, 그리고 여러분을 위해 일할 수 있는 마지막 기회.<br>여러분의 목소리를 가장 먼저 듣고, 약속을 제대로 실천하겠습니다.<br>여러분의 소중한 한 표가 우리 학교를 바꿀 수 있습니다.</p><a class="hero-cta" href="#home"><i data-zh="一起创造我们的春天">우리의 봄을 함께 만들어요</i> <span>↑</span></a><div class="sign" data-zh="이상지 · 고지영 敬上">이상지 · 고지영 드림</div></div></section>
+<footer><span data-zh="我们的温柔承诺">우리의 다정한 약속</span><span>LISTEN · SPEAK · CARE</span></footer>
+</main>
+<script>
+const splash=document.getElementById('splash'),main=document.getElementById('main');
+const enter=document.getElementById('enter'),soundBtn=document.getElementById('sound'),soundText=document.getElementById('soundText');
+let lang='ko';
+const I18N=[...document.querySelectorAll('[data-zh]')];
+I18N.forEach(el=>{el.dataset.ko=el.innerHTML});
+const TITLE={ko:document.title,zh:'我们的承诺 | 更温柔一点的学校'};
+const langBtns=document.querySelectorAll('.lang');
+function updateSound(){
+ const on=soundBtn.classList.contains('on');
+ if(lang==='zh'){soundText.textContent=on?'关闭轻柔音乐':'开启轻柔音乐';soundBtn.setAttribute('aria-label',on?'关闭背景音乐':'开启背景音乐')}
+ else{soundText.textContent=on?'잔잔한 음악 끄기':'잔잔한 음악 켜기';soundBtn.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기')}
+}
+function setLang(l,save){
+ lang=l;
+ document.documentElement.lang=l==='zh'?'zh-CN':'ko';
+ I18N.forEach(el=>{el.innerHTML=l==='zh'?el.dataset.zh:el.dataset.ko});
+ document.title=TITLE[l];
+ langBtns.forEach(b=>{b.textContent=l==='zh'?'한국어':'中文'});
+ document.getElementById('menu').setAttribute('aria-label',l==='zh'?'菜单':'메뉴');
+ updateSound();
+ if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+}
+langBtns.forEach(b=>b.addEventListener('click',()=>setLang(lang==='zh'?'ko':'zh',true)));
+try{if(localStorage.getItem('lang')==='zh')setLang('zh',false)}catch(e){}
+let audioCtx=null,master=null,musicOn=false,notesTimer=null,noteIndex=0;
+function playTone(freq,duration=.55,volume=.025,type='sine'){
+ if(!audioCtx||!master)return;
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(volume,audioCtx.currentTime+.08);
+ gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+ osc.connect(gain);gain.connect(master);osc.start();osc.stop(audioCtx.currentTime+duration+.03);
+}
+function softClick(){if(audioCtx&&musicOn){playTone(660,.12,.018,'sine');setTimeout(()=>playTone(880,.18,.012,'sine'),65)}}
+function startMusic(){
+ const AudioContext=window.AudioContext||window.webkitAudioContext;if(!AudioContext)return;
+ audioCtx=audioCtx||new AudioContext();audioCtx.resume();master=master||audioCtx.createGain();master.gain.value=.55;master.connect(audioCtx.destination);
+ musicOn=true;soundBtn.classList.add('on');updateSound();
+ const chord=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+ const playChord=()=>{chord[noteIndex%chord.length].forEach((f,i)=>setTimeout(()=>playTone(f,3.7,i===0?.012:.008,'sine'),i*75));noteIndex++};
+ playChord();notesTimer=setInterval(playChord,3600);
+}
+function stopMusic(){musicOn=false;if(notesTimer)clearInterval(notesTimer);if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.25);soundBtn.classList.remove('on');updateSound()}
+enter.addEventListener('click',()=>{softClick();splash.classList.add('hide');main.classList.add('ready');setTimeout(()=>{splash.style.display='none'},950)});
+soundBtn.addEventListener('click',()=>{if(!musicOn)startMusic();else stopMusic()});
+document.querySelectorAll('a,button,.p-card').forEach(el=>{el.addEventListener('click',()=>{if(el!==soundBtn&&el!==enter&&!el.classList.contains('lang'))softClick()})});
+document.querySelectorAll('.p-card').forEach(card=>{
+ const toggle=()=>{const was=card.classList.contains('active');document.querySelectorAll('.p-card').forEach(c=>c.classList.remove('active'));if(!was)card.classList.add('active')};
+ card.addEventListener('click',toggle);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+});
+const nav=document.getElementById('nav'),progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{let max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%';nav.classList.toggle('scrolled',scrollY>20)},{passive:true});
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('menu').addEventListener('click',()=>{const first=document.querySelector('.navlinks');first.style.display=first.style.display==='flex'?'none':'flex';first.style.flexDirection='column';first.style.position='absolute';first.style.right='5vw';first.style.top='52px';first.style.background='#fffefa';first.style.padding='18px';first.style.border='1px solid #dfe7dc';first.style.borderRadius='9px'});
+</script>
+</body></html>
